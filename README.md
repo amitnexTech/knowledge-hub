@@ -55,7 +55,7 @@ design.
 ## Install
 
 ```sh
-uv pip install -e .          # from a clone
+pip install know-hub         # from PyPI (or: uv pip install -e . from a clone)
 kh-search init               # in a project that needs a docs/ folder
 ```
 
