@@ -31,7 +31,9 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/amit/knowledge-hub"
+Homepage = "https://github.com/amitnexTech/knowledge-hub"
+Repository = "https://github.com/amitnexTech/knowledge-hub"
+Issues = "https://github.com/amitnexTech/knowledge-hub/issues"
 
 # One binary, two faces: the MCP server (host-spawned, stdio) and the
 # interactive CLI (init / new / lint). Same entry point dispatches both.

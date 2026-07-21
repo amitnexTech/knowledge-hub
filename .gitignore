@@ -25,3 +25,9 @@ htmlcov/
 # Editor / OS
 .DS_Store
 *.swp
+
+# Local agent config (machine-specific — not part of the public repo)
+CLAUDE.md
+AGENTS.md
+.claude/
+.mcp.json

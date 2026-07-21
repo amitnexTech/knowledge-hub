@@ -304,8 +304,9 @@ versus the heavy docs server's 20 tools / ~30k tokens. All stateless: ripgrep + 
 
 The reference implementation to mirror structurally is **trailmem**
 (`/home/amit/trailmem`, a ~281-line MCP server): `pyproject.toml` (hatchling),
-a package directory, `tests/`, `docs/`, `.claude/`, and the standard OSS files
-(README, LICENSE, SECURITY, CONTRIBUTING, CLAUDE.md, AGENTS.md).
+a package directory, `tests/`, `docs/`, and the standard OSS files
+(README, LICENSE, SECURITY, CONTRIBUTING). Local agent config (CLAUDE.md,
+AGENTS.md, `.claude/`, `.mcp.json`) stays machine-local, out of the repo.
 
 Module map (implemented in v0.1):
 - `know_hub/resolve.py` — root resolution (§3)
