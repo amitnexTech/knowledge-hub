@@ -4,7 +4,7 @@
 that lets an agent find, read, and catalog a project's `docs/` folder without
 burning tokens — ripgrep-ranked at query time, no index, no schema bloat.
 
-> Status: **v0.1 implemented — MCP server + CLI working, 42 tests green.**
+> Status: **v0.1.0 released — [on PyPI](https://pypi.org/project/know-hub/), 42 tests green.**
 > The full locked design lives in [`docs/DESIGN.md`](docs/DESIGN.md).
 > Requires [ripgrep](https://github.com/BurntSushi/ripgrep) on PATH.
 
