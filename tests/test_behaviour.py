@@ -255,3 +255,71 @@ def test_run_init(tmp_path, capsys):
     # init output's index passes the format parse
     meta = docformat.parse_doc(index.read_text())
     assert meta.h1 and meta.purpose and docformat.status_valid(meta.status)
+
+
+# ---- doctor / uninstall --------------------------------------------------------
+
+import json
+import sys
+
+from know_hub.commands.doctor import run_doctor
+from know_hub.commands.uninstall import run_uninstall
+
+
+def _fake_home(tmp_path, monkeypatch):
+    home = tmp_path / "home"
+    (home / ".kiro" / "settings").mkdir(parents=True)
+    monkeypatch.setenv("HOME", str(home))
+    return home
+
+
+def test_doctor_healthy(corpus, tmp_path, monkeypatch, capsys):
+    home = _fake_home(tmp_path, monkeypatch)
+    (corpus / ".mcp.json").write_text(json.dumps(
+        {"mcpServers": {"know-hub": {"command": sys.executable, "args": []}}}))
+    (home / ".kiro" / "settings" / "mcp.json").write_text(json.dumps(
+        {"mcpServers": {"know-hub": {"command": sys.executable, "args": []}}}))
+    assert run_doctor(project=str(corpus)) == 0
+    out = capsys.readouterr().out
+    assert "all good" in out
+    assert out.count("registered in") == 2
+
+
+def test_doctor_flags_dead_registered_command(corpus, tmp_path, monkeypatch, capsys):
+    _fake_home(tmp_path, monkeypatch)
+    (corpus / ".mcp.json").write_text(json.dumps(
+        {"mcpServers": {"know-hub": {"command": "/nonexistent/python", "args": []}}}))
+    assert run_doctor(project=str(corpus)) == 1
+    out = capsys.readouterr().out
+    assert "does not exist" in out
+
+
+def test_doctor_warns_without_registration(corpus, tmp_path, monkeypatch, capsys):
+    _fake_home(tmp_path, monkeypatch)
+    assert run_doctor(project=str(corpus)) == 0  # unregistered = warning, not failure
+    out = capsys.readouterr().out
+    assert "no know-hub entry" in out
+
+
+def test_uninstall_dry_run_then_yes(corpus, tmp_path, monkeypatch, capsys):
+    home = _fake_home(tmp_path, monkeypatch)
+    proj_cfg = corpus / ".mcp.json"
+    proj_cfg.write_text(json.dumps(
+        {"mcpServers": {"know-hub": {"command": "x"}, "other": {"command": "y"}}}))
+    kiro_cfg = home / ".kiro" / "settings" / "mcp.json"
+    kiro_cfg.write_text(json.dumps({"mcpServers": {"know-hub": {"command": "x"}}}))
+
+    assert run_uninstall(yes=False, project=str(corpus)) == 0
+    assert "dry run" in capsys.readouterr().out
+    assert "know-hub" in json.loads(proj_cfg.read_text())["mcpServers"]
+
+    assert run_uninstall(yes=True, project=str(corpus)) == 0
+    assert "know-hub" not in json.loads(proj_cfg.read_text())["mcpServers"]
+    assert "other" in json.loads(proj_cfg.read_text())["mcpServers"]  # untouched
+    assert "know-hub" not in json.loads(kiro_cfg.read_text())["mcpServers"]
+
+
+def test_uninstall_nothing_found(corpus, tmp_path, monkeypatch, capsys):
+    _fake_home(tmp_path, monkeypatch)
+    assert run_uninstall(yes=True, project=str(corpus)) == 0
+    assert "no know-hub MCP registrations" in capsys.readouterr().out

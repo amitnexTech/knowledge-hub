@@ -27,7 +27,7 @@ files / ~10,700 lines / 836 KB); a naive `Read` pulls a whole file every time.
 So know-hub returns **ranked snippets** (search) and **sections** (read), never
 a whole file unless it's small.
 
-Result: **3 MCP tools (~850 schema tokens) + 3 CLI commands (0 tokens)** versus
+Result: **3 MCP tools (~850 schema tokens) + CLI commands (0 tokens)** versus
 20 tools / ~30k — roughly a 35× reduction.
 
 ---
@@ -237,6 +237,10 @@ health counts, and `kh-search lint` — one code path so the numbers agree.
     1 match → resolved; 2+ → lint "ambiguous, path-qualify" warning; 0 → broken.
 - **Banned (lint error):** an `.md` extension in a link (`[[jarvis-ui.md]]`);
   bare display text with no real target (placeholder links like `[[wikilink]]`).
+- **Code is not linkage:** fenced ``` blocks, inline backtick spans, and
+  4-space-indented code lines are stripped **before** extraction — docs about
+  the link format (like this one) carry example links in code, and they must
+  never count as real links.
 - **Build note:** the reverse-map must **normalize** every link to its
   canonical full-path form (bare name → resolved path), so one doc = one node.
   Otherwise linked-by counts split across forms — the likely cause of
@@ -271,6 +275,12 @@ Everything occasional is a CLI subcommand precisely because a once-in-a-while
 action must not cost schema tokens every session — the same reasoning that made
 `init` a CLI command rather than an MCP tool.
 
+**Post-v0.1 additions (same principle — occasional, so CLI, never MCP):**
+`kh-search doctor` (environment + registration health check, including that
+every registered launch command still exists) and `kh-search uninstall --yes`
+(remove know-hub's MCP registrations; dry run by default). Details in
+[[implementation-notes]].
+
 ---
 
 ## 9. Final system shape
@@ -282,7 +292,8 @@ action must not cost schema tokens every session — the same reasoning that mad
   `kh_read(path, section, project)` ·
   `kh_list(scope, project)` (with the health header).
 - **CLI subcommands** (0 schema tokens):
-  `kh-search init` · `kh-search new <name> [--scope]` · `kh-search lint`.
+  `kh-search init` · `kh-search new <name> [--scope]` · `kh-search lint` ·
+  `kh-search doctor` · `kh-search uninstall`.
 
 versus the heavy docs server's 20 tools / ~30k tokens. All stateless: ripgrep + pathlib
 + FastMCP, no index.
@@ -296,12 +307,16 @@ The reference implementation to mirror structurally is **trailmem**
 a package directory, `tests/`, `docs/`, `.claude/`, and the standard OSS files
 (README, LICENSE, SECURITY, CONTRIBUTING, CLAUDE.md, AGENTS.md).
 
-Module map (stubs in place, to be implemented):
+Module map (implemented in v0.1):
 - `know_hub/resolve.py` — root resolution (§3)
 - `know_hub/links.py` — wiki-link extraction/resolution + reverse-map (§7)
 - `know_hub/scoring.py` — the ranking formula (§5)
+- `know_hub/docformat.py` — format parser + the ONE shared health scan (§4.3/§6)
 - `know_hub/mcp_server.py` — the three MCP tools (§4)
 - `know_hub/cli.py` + `know_hub/commands/` — init / new / lint (§8)
+
+Build-session decisions and verification results are recorded in
+[[implementation-notes]].
 
 After the build: a **seed-phase** audit of any existing docs to the format
 standard, then run `kh-search lint` and fix orphans / missing-status /

@@ -4,7 +4,7 @@
 that lets an agent find, read, and catalog a project's `docs/` folder without
 burning tokens — ripgrep-ranked at query time, no index, no schema bloat.
 
-> Status: **v0.1 implemented — MCP server + CLI working, 37 tests green.**
+> Status: **v0.1 implemented — MCP server + CLI working, 42 tests green.**
 > The full locked design lives in [`docs/DESIGN.md`](docs/DESIGN.md).
 > Requires [ripgrep](https://github.com/BurntSushi/ripgrep) on PATH.
 
@@ -36,6 +36,8 @@ snippets, read returns a section, and large files are guarded behind a preview.
 | `kh-search init` | First-time setup — create `docs/` + a starter `index.md`, print the MCP registration snippet. |
 | `kh-search new <name> [--scope <folder>]` | Scaffold a new doc that already follows the format standard. |
 | `kh-search lint` | Check every doc against the format standard + link rules (orphans, broken links). |
+| `kh-search doctor` | Health check: ripgrep, docs root, MCP registrations (and that their launch commands still exist), corpus health. |
+| `kh-search uninstall [--yes]` | Remove know-hub's MCP registrations (dry run without `--yes`). Never touches `docs/`. |
 
 ## How it works
 

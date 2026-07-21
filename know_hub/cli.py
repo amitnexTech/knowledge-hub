@@ -7,6 +7,8 @@ session.
     kh-search init                        first-time setup (docs/ + index.md)
     kh-search new <name> [--scope <dir>]  scaffold a format-standard doc
     kh-search lint                        format + link health report
+    kh-search doctor                      environment + registration health check
+    kh-search uninstall [--yes]           remove MCP registrations (dry-run default)
 """
 from __future__ import annotations
 
@@ -37,6 +39,13 @@ def main(argv: list[str] | None = None) -> None:
     p_lint = sub.add_parser("lint", help="check every doc against the format + link rules")
     p_lint.add_argument("--project", help="project path (default: walk up from CWD)")
 
+    p_doc = sub.add_parser("doctor", help="check ripgrep, docs root, MCP registrations, corpus health")
+    p_doc.add_argument("--project", help="project path (default: walk up from CWD)")
+
+    p_un = sub.add_parser("uninstall", help="remove know-hub MCP registrations (dry run without --yes)")
+    p_un.add_argument("--yes", action="store_true", help="actually edit the config files")
+    p_un.add_argument("--project", help="project path (default: current directory)")
+
     args = parser.parse_args(argv)
 
     from know_hub import commands  # deferred: keep --help/--version instant
@@ -46,8 +55,12 @@ def main(argv: list[str] | None = None) -> None:
             code = commands.run_init(args.project)
         elif args.command == "new":
             code = commands.run_new(args.name, args.scope, args.project)
-        else:
+        elif args.command == "lint":
             code = commands.run_lint(args.project)
+        elif args.command == "doctor":
+            code = commands.run_doctor(args.project)
+        else:
+            code = commands.run_uninstall(args.yes, args.project)
     except DocsRootNotFound as e:
         print(f"error: {e}", file=sys.stderr)
         code = 1

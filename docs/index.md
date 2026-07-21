@@ -8,6 +8,8 @@ Entry point for know-hub's own docs.
 
 - [[DESIGN]] — the complete locked design specification; read before any
   implementation work.
+- [[implementation-notes]] — v0.1 build record: module map, decisions the
+  design left open, verification.
 
 ## Related
 
