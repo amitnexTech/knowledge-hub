@@ -60,7 +60,17 @@ kh-search init               # in a project that needs a docs/ folder
 ```
 
 Then register the MCP server (the exact snippet is printed by `kh-search
-init`).
+init`), and run `kh-search doctor` to verify.
+
+## Documentation
+
+- **[Getting Started](docs/getting-started.md)** — install, set up a project,
+  register the server, verify.
+- **[Usage](docs/usage.md)** — the three tools day-to-day, and how to write
+  docs that search well.
+- **[Troubleshooting](docs/troubleshooting.md)** — server won't connect, empty
+  results, lint errors.
+- **[Design](docs/DESIGN.md)** — the complete, decision-by-decision design.
 
 ## License
 

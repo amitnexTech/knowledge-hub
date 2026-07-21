@@ -4,7 +4,16 @@ Entry point for know-hub's own docs.
 
 **Status:** REFERENCE
 
-## Docs
+## Using know-hub
+
+- [[getting-started]] — install, set up a project, register the MCP server,
+  verify.
+- [[usage]] — the three MCP tools day-to-day, and how to write docs that
+  search well.
+- [[troubleshooting]] — fixes for setup and search problems (server won't
+  connect, empty results, lint errors).
+
+## Design & internals
 
 - [[DESIGN]] — the complete locked design specification; read before any
   implementation work.
@@ -13,4 +22,8 @@ Entry point for know-hub's own docs.
 
 ## Related
 
+- [[getting-started]]
+- [[usage]]
+- [[troubleshooting]]
 - [[DESIGN]]
+- [[implementation-notes]]
