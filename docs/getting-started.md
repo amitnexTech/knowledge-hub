@@ -18,15 +18,28 @@ answering — in a few minutes.
 
 ## Install
 
-From a clone of the repo:
+Three paths, depending on what you have:
 
 ```sh
+# From PyPI (once published):
+pip install know-hub
+
+# From a built wheel (shareable artifact, no PyPI needed):
+pip install know_hub-0.1.0-py3-none-any.whl
+
+# For development — from a clone of the repo:
 uv venv
 uv pip install -e .
 ```
 
-This puts the `kh-search` binary on your venv's `PATH` and makes
+Any of these puts the `kh-search` binary on your venv's `PATH` and makes
 `python -m know_hub.mcp_server` (the MCP server) importable.
+
+**Windows note:** pip generates a small `kh-search.exe` launcher, and Windows
+Smart App Control silently blocks unsigned per-install `.exe`s on some
+machines. If `kh-search` does nothing, run the CLI as
+`python -m know_hub <subcommand>` instead — same commands, no `.exe`. The MCP
+server is unaffected: its registration already launches via `python -m`.
 
 ## Set up a project's docs
 
