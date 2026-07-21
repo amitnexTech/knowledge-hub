@@ -1,9 +1,10 @@
-# know-hub — Design Specification
+# know-hub — Design Specification, architecture, locked decisions
 
-**Status: DESIGN COMPLETE. Implementation in progress.**
+The single source of truth for know-hub's design.
 
-This document is the single source of truth for know-hub's design. Every
-decision below was discussed and locked one at a time across a multi-session
+**Status:** REFERENCE
+
+Every decision below was discussed and locked one at a time across a multi-session
 design conversation (Claude + Kiro + Amit), following the same deliberate
 "understand → lock → next" method used to build trailmem.
 
@@ -305,3 +306,7 @@ Module map (stubs in place, to be implemented):
 After the build: a **seed-phase** audit of any existing docs to the format
 standard, then run `kh-search lint` and fix orphans / missing-status /
 placeholder-links.
+
+## Related
+
+- [[index]] — docs home for this repo

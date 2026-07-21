@@ -1,29 +1,57 @@
 """CLI entry point — dispatches the occasional, zero-schema-cost subcommands.
 
-Locked CLI surface (see docs/DESIGN.md §Groups B-H). These are deliberately
-NOT MCP tools: they run once in a while, so they must not cost schema tokens
-every session.
+Locked CLI surface (see docs/DESIGN.md §8). These are deliberately NOT MCP
+tools: they run once in a while, so they must not cost schema tokens every
+session.
 
-    kh-search init
-        First-time setup. Create docs/ + a starter index.md (in the format
-        standard). Print the MCP registration snippet. NEVER edits agent config.
-
-    kh-search new <name> [--scope <folder>]
-        Scaffold a new doc from the format-standard template. Default -> docs/
-        root; --scope -> a subfolder. Guarantees new docs start compliant.
-
-    kh-search lint
-        Check every doc against the format standard (H1, purpose, Status +
-        6-value vocabulary, searchable H2s, ## Related + >=1 link) and the link
-        rules (no orphans, no broken links). Per-file OK/warn/error + summary.
-        Shares one grep + reverse-map path with kh_list's health header.
+    kh-search init                        first-time setup (docs/ + index.md)
+    kh-search new <name> [--scope <dir>]  scaffold a format-standard doc
+    kh-search lint                        format + link health report
 """
 from __future__ import annotations
 
+import argparse
+import sys
 
-def main() -> None:
-    """Parse argv and dispatch to init / new / lint."""
-    raise NotImplementedError("implemented in the seeded build session")
+from know_hub import __version__
+from know_hub.resolve import DocsRootNotFound
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(
+        prog="kh-search",
+        description="know-hub — stateless docs search for AI agents "
+                    "(MCP server: python -m know_hub.mcp_server)",
+    )
+    parser.add_argument("--version", action="version", version=f"know-hub {__version__}")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_init = sub.add_parser("init", help="create docs/ + starter index.md, print MCP registration")
+    p_init.add_argument("--project", help="project path (default: current directory)")
+
+    p_new = sub.add_parser("new", help="scaffold a new doc from the format-standard template")
+    p_new.add_argument("name", help="kebab-case doc name, without .md")
+    p_new.add_argument("--scope", help="docs/ subfolder to create it in")
+    p_new.add_argument("--project", help="project path (default: walk up from CWD)")
+
+    p_lint = sub.add_parser("lint", help="check every doc against the format + link rules")
+    p_lint.add_argument("--project", help="project path (default: walk up from CWD)")
+
+    args = parser.parse_args(argv)
+
+    from know_hub import commands  # deferred: keep --help/--version instant
+
+    try:
+        if args.command == "init":
+            code = commands.run_init(args.project)
+        elif args.command == "new":
+            code = commands.run_new(args.name, args.scope, args.project)
+        else:
+            code = commands.run_lint(args.project)
+    except DocsRootNotFound as e:
+        print(f"error: {e}", file=sys.stderr)
+        code = 1
+    sys.exit(code)
 
 
 if __name__ == "__main__":

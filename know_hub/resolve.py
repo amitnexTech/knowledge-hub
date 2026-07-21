@@ -1,6 +1,6 @@
 """Root resolution — find the ``docs/`` folder to operate on.
 
-Locked resolution order (see docs/DESIGN.md §Setup):
+Locked resolution order (see docs/DESIGN.md §3):
 
     1. explicit ``project`` argument (escape hatch, rarely used)
     2. walk up from ``os.getcwd()`` to the nearest directory containing ``docs/``
@@ -14,12 +14,42 @@ Notes verified during design:
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
+
+
+class DocsRootNotFound(Exception):
+    """No docs/ folder could be resolved for this invocation."""
 
 
 def resolve_docs_root(project: str | None = None) -> Path:
     """Return the ``docs/`` directory for the current invocation.
 
-    Raises a clear error if none can be found.
+    Raises DocsRootNotFound with an actionable message if none can be found.
     """
-    raise NotImplementedError("implemented in the seeded build session")
+    if project:
+        root = Path(project).expanduser()
+        docs = root / "docs"
+        if docs.is_dir():
+            return docs
+        raise DocsRootNotFound(
+            f"No docs/ folder under the given project path: {root}. "
+            "Check the path, or run 'kh-search init' there to create one."
+        )
+
+    cur = Path(os.getcwd())
+    for candidate in (cur, *cur.parents):
+        docs = candidate / "docs"
+        if docs.is_dir():
+            return docs
+
+    raise DocsRootNotFound(
+        f"No docs/ folder found walking up from {cur}. "
+        "Launch from inside a project that has a docs/ folder, pass "
+        "project=<path>, or run 'kh-search init' to create docs/."
+    )
+
+
+def project_root(docs: Path) -> Path:
+    """The project directory that owns a resolved docs/ folder."""
+    return docs.parent

@@ -4,8 +4,9 @@
 that lets an agent find, read, and catalog a project's `docs/` folder without
 burning tokens — ripgrep-ranked at query time, no index, no schema bloat.
 
-> Status: **design complete, implementation in progress.** The full locked
-> design lives in [`docs/DESIGN.md`](docs/DESIGN.md).
+> Status: **v0.1 implemented — MCP server + CLI working, 37 tests green.**
+> The full locked design lives in [`docs/DESIGN.md`](docs/DESIGN.md).
+> Requires [ripgrep](https://github.com/BurntSushi/ripgrep) on PATH.
 
 ## Why
 
