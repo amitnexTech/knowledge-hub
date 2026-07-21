@@ -15,7 +15,7 @@ MCP tools `kh_search` / `kh_read` / `kh_list` · CLI `kh-search init/new/lint`.
 
 ## 1. Why this exists
 
-Heavy documentation MCP servers (e.g. the heavy docs server) eagerly load *all* their
+Heavy documentation MCP servers eagerly load *all* their
 tool schemas into every session's cold prefix — ~30k tokens for a 20-tool
 server — even when an agent only ever uses ~2 of them (search + read). The
 unused ~27k of schema is paid every single session.
@@ -243,15 +243,15 @@ health counts, and `kh-search lint` — one code path so the numbers agree.
   never count as real links.
 - **Build note:** the reverse-map must **normalize** every link to its
   canonical full-path form (bare name → resolved path), so one doc = one node.
-  Otherwise linked-by counts split across forms — the likely cause of
-  the heavy docs server's observed `backlinkCount=0` anomaly.
+  Otherwise linked-by counts split across forms — the likely cause of a
+  `backlinkCount=0` anomaly we observed in one heavy docs server we evaluated.
 
 ---
 
 ## 8. CLI subcommands — Groups B–H (LOCKED)
 
-the heavy docs server's 20 tools fall into groups A–H. Group A (search/read/list) became
-the three MCP tools. The rest:
+The 20 tools of the heavy documentation server we evaluated fall into groups
+A–H. Group A (search/read/list) became the three MCP tools. The rest:
 
 - **B — write/mutate:** **DROP.** Native Edit/Write handle doc editing
   (single-user, no CRDT needed). **One exception, as a CLI command:**
@@ -295,7 +295,8 @@ every registered launch command still exists) and `kh-search uninstall --yes`
   `kh-search init` · `kh-search new <name> [--scope]` · `kh-search lint` ·
   `kh-search doctor` · `kh-search uninstall`.
 
-versus the heavy docs server's 20 tools / ~30k tokens. All stateless: ripgrep + pathlib
+versus the evaluated server's 20 tools / ~30k tokens. All stateless: ripgrep +
+pathlib
 + FastMCP, no index.
 
 ---

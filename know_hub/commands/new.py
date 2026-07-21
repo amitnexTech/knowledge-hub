@@ -1,6 +1,7 @@
 """``kh-search new <name> [--scope <folder>]`` — scaffold a format-standard doc.
 
-The one write operation kept from the heavy docs server's group B: native Edit/Write
+The one write operation kept from the dropped write/mutate tool group
+(docs/DESIGN.md §8): native Edit/Write
 handle doc *editing*, but can't guarantee a new doc starts compliant with the
 Jarvis Doc Format (docs/DESIGN.md §6). This template does.
 """
