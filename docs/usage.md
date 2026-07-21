@@ -76,6 +76,10 @@ checks every rule. The six rules:
 
 Keep filenames kebab-case, and split a doc once it grows past ~15 KB.
 
+A doc that does **not** follow these rules still works — it just ranks lower and
+loses connections. See [[format-compliance]] for exactly what each broken rule
+costs and how `new`/`lint` keep docs healthy.
+
 ## Wiki-links
 
 - Target is the `docs/`-relative path **without** `.md`: `[[guide]]` →

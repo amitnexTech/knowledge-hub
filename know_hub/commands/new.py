@@ -12,16 +12,38 @@ from pathlib import Path
 from know_hub.resolve import resolve_docs_root
 
 TEMPLATE = """\
+<!-- ─────────────────────────────────────────────────────────────────────
+ Jarvis Doc Format — REQUIRED structure. `kh-search lint` enforces every
+ rule below; if you remove or break one, the doc still works but ranks
+ worse or errors in lint. Keep the skeleton; replace the placeholder text.
+ Delete these comments if you like — they are invisible to search and lint.
+ ───────────────────────────────────────────────────────────────────── -->
+
+<!-- RULE 1 (REQUIRED): H1 = official name — em-dash — search aliases.
+     The aliases (after the —) make searches for OTHER words for this thing
+     hit the title (+5 rank). Do NOT ship the placeholder aliases. -->
 # {title} — add, comma-separated, search aliases here
 
-One-line purpose of this doc. (Edit me — kh_list shows this line.)
+<!-- RULE 2 (REQUIRED): one purpose line right after the H1. This exact line
+     is what kh_list shows and what search often quotes. One clear sentence. -->
+One-line purpose of this doc. (Replace this line.)
 
+<!-- RULE 3 (REQUIRED): exactly ONE Status line, value from this fixed list —
+     v0.X COMPLETE | CODE WRITTEN — NOT BUILT | IN PROGRESS |
+     LOCKED — TO BE BUILT | DRAFT | REFERENCE. Any other value = lint error. -->
 **Status:** DRAFT
 
+<!-- RULE 4 (REQUIRED, repeatable): ## H2 headings in real, searchable words
+     (e.g. "## Resume/unpause bug", NOT "## Misc"). Headings power section
+     reads and heading-match ranking. Add as many as the doc needs. -->
 ## Overview
 
-Write here. Use searchable H2 titles and inline wiki-links where relevant.
+Replace with real content. Put inline `[[wiki-links]]` wherever you mention
+another doc — that is what builds the connection graph.
 
+<!-- RULE 5 + 6 (REQUIRED): a closing ## Related with AT LEAST ONE [[link]].
+     This is the no-orphans guarantee. Link the docs this one relates to;
+     link at least the parent/index so nothing is stranded. -->
 ## Related
 
 - [[index]]

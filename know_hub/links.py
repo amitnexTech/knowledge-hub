@@ -54,6 +54,7 @@ class LinkGraph:
 
 
 _FENCE_RE = re.compile(r"^```.*?^```", re.M | re.S)
+_HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
 _INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
 _INDENT_CODE_RE = re.compile(r"^(?:    |\t).*$", re.M)
 
@@ -61,13 +62,15 @@ _INDENT_CODE_RE = re.compile(r"^(?:    |\t).*$", re.M)
 def extract_targets(text: str) -> list[str]:
     """Raw link targets in one doc's text (before |display or #section).
 
-    Code is not linkage: fenced blocks, inline `spans`, and 4-space-indented
-    code lines are stripped first, so docs ABOUT the link format (with example
-    links in code) don't produce false broken-link errors.
+    Code and comments are not linkage: fenced blocks, HTML comments, inline
+    `spans`, and 4-space-indented code lines are stripped first, so docs ABOUT
+    the link format (example links in code) and the `kh-search new` template
+    (which explains the rules in HTML comments) don't produce false links.
     # ponytail: 4-space strip also hits deeply nested list items — acceptable;
     # switch to a real markdown parser if that ever bites.
     """
     text = _FENCE_RE.sub("", text)
+    text = _HTML_COMMENT_RE.sub("", text)
     text = _INLINE_CODE_RE.sub("", text)
     text = _INDENT_CODE_RE.sub("", text)
     return [t.strip() for t in WIKILINK_RE.findall(text) if t.strip()]

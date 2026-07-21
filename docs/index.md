@@ -19,6 +19,8 @@ Entry point for know-hub's own docs.
   implementation work.
 - [[implementation-notes]] — v0.1 build record: module map, decisions the
   design left open, verification.
+- [[format-compliance]] — what happens when a doc breaks the format rules
+  (graceful degradation) and how `new`/`lint` keep docs compliant.
 
 ## Related
 
@@ -27,3 +29,4 @@ Entry point for know-hub's own docs.
 - [[troubleshooting]]
 - [[DESIGN]]
 - [[implementation-notes]]
+- [[format-compliance]]
