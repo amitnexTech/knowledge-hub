@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "know-hub"
+version = "0.1.0"
+description = "Minimal, stateless docs search for AI coding agents (MCP server + CLI) — ripgrep-ranked, no index, no schema bloat"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Amit Kushwaha", email = "amitkushwaha2805@gmail.com" }]
+keywords = ["mcp", "documentation", "search", "ai-agents", "ripgrep"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Documentation",
+    "Topic :: Text Processing :: Indexing",
+]
+# Deliberately tiny dependency surface — the whole point of this project is to
+# avoid the weight (schema bloat, index files) of heavier docs systems.
+# Search is ripgrep at query time; the only runtime dep is the MCP framework.
+dependencies = [
+    "mcp>=1.2,<2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/amit/knowledge-hub"
+
+# One binary, two faces: the MCP server (host-spawned, stdio) and the
+# interactive CLI (init / new / lint). Same entry point dispatches both.
+[project.scripts]
+kh-search = "know_hub.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["know_hub"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["CLAUDE.md", "AGENTS.md", ".claude", ".gitignore"]
