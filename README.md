@@ -71,6 +71,10 @@ init`), and run `kh-search doctor` to verify.
 - **[Troubleshooting](docs/troubleshooting.md)** — server won't connect, empty
   results, lint errors.
 - **[Design](docs/DESIGN.md)** — the complete, decision-by-decision design.
+- **[Agent skill](skills/know-hub/SKILL.md)** — a drop-in `SKILL.md` that
+  teaches a coding agent the three tools and the doc format. Copy
+  `skills/know-hub/` into your project's `.claude/skills/` (or `~/.claude/skills/`
+  for all projects).
 
 ## License
 

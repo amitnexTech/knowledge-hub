@@ -98,6 +98,18 @@ Then restart your agent so it picks up the new server, and confirm the three
 tools (`kh_search`, `kh_read`, `kh_list`) appear. If anything is off, see
 [[troubleshooting]].
 
+## Give your agent the skill (optional, recommended)
+
+The MCP schemas tell an agent *what* the tools accept; the bundled skill tells
+it *when* to use which tool and how to author docs in the format standard.
+Copy it from the know-hub repo into the project (or user-level for all
+projects):
+
+```sh
+cp -r <know-hub-clone>/skills/know-hub .claude/skills/     # this project
+cp -r <know-hub-clone>/skills/know-hub ~/.claude/skills/   # every project
+```
+
 ## Next
 
 - [[usage]] — how to search, read, and list day-to-day, and how to write docs
